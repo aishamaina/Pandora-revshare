@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandora Rewards Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #F5EEF0;
+    --surface:      rgba(255,255,255,0.58);
+    --ink:          #1C0F13;
+    --rose:         #B8637A;
+    --rose-light:   #D4909F;
+    --gold:         #A8853C;
+    --muted:        #8C7478;
+    --card-bg:      #1C0F13;
+    --card-text:    #E8D2BC;
+    --card-accent:  #C4889A;
+    --divider:      rgba(184,99,122,0.2);
+    --green:        #4CAF72;
+    --step-border:  rgba(184,99,122,0.16);
+  }
+
+  html, body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 50px 24px 20px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: 0.28em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .subline {
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .header-rule {
+    height: 1px;
+    background: var(--divider);
+    margin-top: 20px;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    margin: 20px 16px 0;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(184,99,122,0.18);
+    border-radius: 100px;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .ticker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(76,175,114,0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(76,175,114,0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 40px 28px 24px;
+  }
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .hero-divider::before,
+  .hero-divider::after {
+    content: '';
+    display: block;
+    width: 46px;
+    height: 1px;
+    background: var(--rose);
+    opacity: 0.4;
+  }
+  .diamond {
+    width: 9px;
+    height: 9px;
+    background: var(--rose);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1.16;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rose);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .hero-sub strong { font-weight: 700; }
+
+  /* ── GIFT CARD ── */
+  .card-wrap {
+    padding: 4px 16px 28px;
+  }
+  .gift-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px 26px 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(28,15,19,0.45), 0 4px 16px rgba(0,0,0,0.18);
+  }
+  .gift-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 18% 18%, rgba(196,136,154,0.16) 0%, transparent 55%),
+      radial-gradient(ellipse at 82% 82%, rgba(120,50,65,0.18) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  /* corner frame like Coach */
+  .gift-card::after {
+    content: '';
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    width: 68px;
+    height: 68px;
+    border-right: 1px solid rgba(196,136,154,0.22);
+    border-bottom: 1px solid rgba(196,136,154,0.22);
+    border-radius: 0 0 10px 0;
+    pointer-events: none;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .card-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: rgba(232,210,188,0.55);
+  }
+  .card-type {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(196,136,154,0.5);
+    text-align: right;
+    line-height: 1.7;
+  }
+  .card-label {
+    font-size: 9.5px;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    color: rgba(196,136,154,0.6);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .card-value {
+    display: flex;
+    align-items: flex-start;
+    gap: 1px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .card-sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: rgba(232,210,188,0.65);
+    margin-top: 13px;
+    line-height: 1;
+  }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--card-text);
+    letter-spacing: -3px;
+  }
+  .card-dec {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: rgba(232,210,188,0.42);
+    margin-top: 17px;
+    line-height: 1;
+  }
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  .card-redeem {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(196,136,154,0.48);
+  }
+  .card-icon {
+    font-size: 20px;
+    color: rgba(196,136,154,0.38);
+    line-height: 1;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    padding: 0 16px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--step-border);
+    border-radius: 14px;
+    padding: 17px 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .step-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--card-text);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── CTA INLINE (dark) ── */
+  .cta-inline {
+    padding: 20px 16px 6px;
+  }
+  .btn-dark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: var(--card-bg);
+    color: var(--card-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 20px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+  }
+  .btn-dark:hover { opacity: 0.85; }
+  .btn-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 11px;
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .social {
+    padding: 42px 16px 20px;
+    text-align: center;
+  }
+  .social-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .social-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .social-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rose);
+  }
+  .stars-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .stars { display: flex; gap: 2px; }
+  .star { color: var(--gold); font-size: 16px; }
+  .review-meta { font-size: 14px; color: var(--muted); }
+
+  /* ── REVIEW CARDS ── */
+  .reviews {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--step-border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+  }
+  .reviewer-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--card-text);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .reviewer-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .verified {
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .reviewer-loc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .review-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .review-text {
+    font-size: 15px;
+    line-height: 1.68;
+    color: #3A1E24;
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    padding: 44px 16px 36px;
+    text-align: center;
+  }
+  .faq-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 26px;
+    line-height: 1.2;
+  }
+  .faq-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rose);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--step-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .faq-q {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+  .faq-a {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* ── STICKY BOTTOM CTA ── */
+  .sticky-cta {
+    position: sticky;
+    bottom: 0;
+    background: var(--card-bg);
+    padding: 14px 16px 18px;
+    z-index: 10;
+  }
+  .btn-light {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 19px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+  }
+  .btn-light:hover { opacity: 0.85; }
+  .btn-arrow { font-size: 17px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">Pandora</div>
+  <div class="subline">Copenhagen &middot; 1982</div>
+  <div class="header-rule"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-divider"><div class="diamond"></div></div>
+  <h1 class="hero-title">Pandora <em>Rewards</em><br>Program</h1>
+  <p class="hero-sub">Claim your <strong>$500 Pandora reward</strong></p>
+</div>
+
+<!-- GIFT CARD -->
+<div class="card-wrap">
+  <div class="gift-card">
+    <div class="card-top">
+      <div class="card-brand">Pandora</div>
+      <div class="card-type">DIGITAL<br>REWARD</div>
+    </div>
+    <div class="card-label">Reward Value</div>
+    <div class="card-value">
+      <span class="card-sign">$</span>
+      <span class="card-num">500</span>
+      <span class="card-dec">.00</span>
+    </div>
+    <div class="card-bottom">
+      <div class="card-icon">&#9825;</div>
+    </div>
+  </div>
+</div>
+
+<!-- STEPS -->
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-text">Click "Claim Now"</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-text">Enter your email and basic info</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-text">Complete 4-5 recommended deals</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-text">Enjoy your $500 Pandora reward</div>
+  </div>
+</div>
+
+<!-- CTA INLINE -->
+<div class="cta-inline">
+  <a href="https://trksy.org/aff_c?offer_id=4070&aff_id=187009" class="btn-dark">Claim Now <span class="btn-arrow">→</span></a>
+
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="social">
+  <div class="social-eyebrow">Member Vouches</div>
+  <h2 class="social-title">What <em>Members</em> Say</h2>
+  <div class="stars-row">
+    <div class="stars">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <span class="review-meta">4.9 &middot; 12,438 reviews</span>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews">
+  <div class="review-card">
+    <div class="reviewer-row">
+      <div class="avatar">J</div>
+      <div>
+        <div class="reviewer-name">Jasmine R. <span class="verified">✓ Verified</span></div>
+        <div class="reviewer-loc">London, UK &middot; 3 days ago</div>
+      </div>
+    </div>
+    <div class="review-stars">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <p class="review-text">Had my eye on the Moments bracelet for ages. Did the steps after work, e-gift hit my inbox the same night. Picked it up in rose gold.</p>
+  </div>
+
+  <div class="review-card">
+    <div class="reviewer-row">
+      <div class="avatar">M</div>
+      <div>
+        <div class="reviewer-name">Maya K. <span class="verified">✓ Verified</span></div>
+        <div class="reviewer-loc">Los Angeles, CA &middot; 1 week ago</div>
+      </div>
+    </div>
+    <div class="review-stars">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <p class="review-text">Honestly didn't believe it til the email came through. Used mine on two charms and a chain — would do it again.</p>
+  </div>
+
+  <div class="review-card">
+    <div class="reviewer-row">
+      <div class="avatar">A</div>
+      <div>
+        <div class="reviewer-name">Ashley T. <span class="verified">✓ Verified</span></div>
+        <div class="reviewer-loc">Bristol, UK &middot; 2 weeks ago</div>
+      </div>
+    </div>
+    <div class="review-stars">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <p class="review-text">Quick, painless, and the reward landed exactly when they said. Treated myself to the heart pendant.</p>
+  </div>
+</div>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta">
+  <a href="https://trksy.org/aff_c?offer_id=4070&aff_id=187009" class="btn-light">Claim Now <span class="btn-arrow">→</span></a>
+</div>
+
+</body>
+</html>
